@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Mata Kuliah
+{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+<h2>Data Mata Kuliah</h2>
+
+    <a href="/tambah_matakuliah"
+       class="btn btn-primary mb-3">
+       Tambah Mata Kuliah
+    </a>
+
+    <table class="table table-striped table-bordered">
+
+        <thead class="table-dark">
+            <tr>
+                <th>Kode Mata Kuliah</th>
+                <th>Nama Mata Kuliah</th>
+                <th>SKS</th>
+                <th>Aksi</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            {% for m in matakuliah %}
+            <tr>
+
+                <td>{{ m.kode_mk }}</td>
+                <td>{{ m.nama_mk }}</td>
+                <td>{{ m.sks }}</td>
+                <td>
+
+                    <a href="/edit_matakuliah/{{ m.id }}"
+                       class="btn btn-warning btn-sm">
+                        Edit
+                    </a>
+
+                    <a href="/hapus_matakuliah/{{ m.id }}"
+                       class="btn btn-danger btn-sm">
+                        Hapus
+                    </a>
+
+                </td>
+
+            </tr>
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+    <a href="/dashboard"
+        class="btn btn-primary mb-3">
+        Kembali
+    </a>
+
+</div>
+
+
+{% endblock %}

@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Edit Mata Kuliah
+{% endblock %}
+
+{% block content %}
+
+<h2>Edit Mata Kuliah</h2>
+
+<form method="POST">
+
+    Kode Mata Kuliah <br>
+    <input type="text"
+           name="kode_mk"
+           value="{{ matakuliah.kode_mk }}">
+    <br><br>
+
+    Nama Mata Kuliah <br>
+    <input type="text"
+           name="nama_mk"
+           value="{{ matakuliah.nama_mk }}">
+    <br><br>
+
+    SKS <br>
+    <input type="text"
+           name="sks"
+           value="{{ matakuliah.sks }}">
+    <br><br>
+
+    <button type="submit">
+        Update
+    </button>
+
+</form>
+
+<br>
+
+<a href="/matakuliah">
+    Kembali
+</a>
+
+
+{% endblock %}

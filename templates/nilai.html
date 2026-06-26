@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Nilai
+{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2>Data Mata Nilai</h2>
+
+    <a href="/tambah_nilai"
+       class="btn btn-primary mb-3">
+       Tambah Nilai
+    </a>
+
+    <table class="table table-striped table-bordered">
+
+        <thead class="table-dark">
+            <tr>
+                <th>Nama Mahasiswa</th>
+                <th>Nama Mata Kuliah</th>
+                <th>Nilai</th>
+                <th>Aksi</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            {% for n in nilai %}
+            <tr>
+
+                <td>{{ n.nama }}</td>
+                <td>{{ n.nama_mk }}</td>
+                <td>{{ n.nilai }}</td>
+                <td>
+
+                    <a href="/edit_nilai/{{ n.id }}"
+                       class="btn btn-warning btn-sm">
+                        Edit
+                    </a>
+
+                    <a href="/hapus_nilai/{{ n.id }}"
+                       class="btn btn-danger btn-sm">
+                        Hapus
+                    </a>
+
+                </td>
+
+            </tr>
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+    <a href="/dashboard"
+        class="btn btn-primary mb-3">
+        Kembali
+    </a>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,275 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Dashboard
+{% endblock %}
+
+{% block content %}
+
+<style>
+.welcome-box{
+    background:linear-gradient(
+        135deg,
+        #334155,
+        #1e293b
+    );
+}
+
+.stat-card{
+    transition:0.3s;
+}
+
+.stat-card:hover{
+    transform:translateY(-4px);
+    box-shadow:0 10px 25px rgba(0,0,0,0.15);
+}
+
+.stat-card{
+    border:none;
+    border-radius:15px;
+    transition:0.3s;
+}
+
+.stat-card:hover{
+    transform:translateY(-5px);
+}
+
+.card-icon{
+    font-size:45px;
+    opacity:0.8;
+}
+
+.info-card{
+    border:none;
+    border-radius:15px;
+}
+
+.stat-card{
+    border:none;
+    border-radius:18px;
+    transition:0.3s;
+}
+
+.stat-card:hover{
+    transform:translateY(-5px);
+    box-shadow:0 15px 30px rgba(0,0,0,0.15);
+}
+
+.stat-card h1{
+    font-size:42px;
+    font-weight:bold;
+    margin:0;
+}
+
+.stat-card h6{
+    margin-bottom:10px;
+}
+
+</style>
+
+<div class="welcome-box mb-4">
+    <div class="row align-items-center">
+
+        <div class="col-md-8">
+            <h2>Dashboard Sistem Akademik</h2>
+
+            <p class="mb-0">
+                Kelola data mahasiswa, mata kuliah, dan nilai
+                secara terpusat melalui sistem berbasis cloud.
+            </p>
+        </div>
+
+        <div class="col-md-4 text-end">
+            <h5>{{ username }}</h5>
+            <small id="clock"></small>
+        </div>
+
+    </div>
+</div>
+
+<div class="row">
+
+<div class="col-md-4 mb-3">
+    <div class="card stat-card shadow">
+
+        <div class="card-body">
+
+            <div class="d-flex justify-content-between align-items-center">
+
+                <div>
+                    <h6 class="text-muted">
+                        Mahasiswa
+                    </h6>
+
+                    <h1>
+                        {{ mahasiswa }}
+                    </h1>
+                </div>
+
+                <div style="font-size:60px;color:#3b82f6;">
+                    <i class="bi bi-people-fill"></i>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+<div class="col-md-4 mb-3">
+    <div class="card stat-card shadow">
+
+        <div class="card-body">
+
+            <div class="d-flex justify-content-between align-items-center">
+
+                <div>
+                    <h6 class="text-muted">
+                        Mata Kuliah
+                    </h6>
+
+                    <h1>
+                        {{ matakuliah }}
+                    </h1>
+                </div>
+
+                <div style="font-size:60px;color:#10b981;">
+                    <i class="bi bi-book-fill"></i>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+<div class="col-md-4 mb-3">
+    <div class="card stat-card shadow">
+
+        <div class="card-body">
+
+            <div class="d-flex justify-content-between align-items-center">
+
+                <div>
+                    <h6 class="text-muted">
+                        Nilai
+                    </h6>
+
+                    <h1>
+                        {{ nilai }}
+                    </h1>
+                </div>
+
+                <div style="font-size:60px;color:#f59e0b;">
+                    <i class="bi bi-bar-chart-fill"></i>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+<div class="row mt-3">
+
+<div class="col-md-8">
+
+    <div class="card shadow info-card">
+
+        <div class="card-header">
+            Statistik Sistem Akademik
+        </div>
+
+        <div class="card-body">
+            <canvas id="myChart"></canvas>
+        </div>
+
+    </div>
+
+</div>
+
+<div class="col-md-4">
+
+    <div class="card shadow info-card">
+
+        <div class="card-header">
+            Informasi Sistem
+        </div>
+
+        <div class="card-body">
+
+            <p>
+                <strong>Framework:</strong> Flask
+            </p>
+
+            <p>
+                <strong>Database:</strong> MySQL
+            </p>
+
+            <p>
+                <strong>Mata Kuliah:</strong> Cloud Computing
+            </p>
+
+            <p>
+                <strong>Status:</strong>
+                <span class="badge bg-success">
+                    Aktif
+                </span>
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+function updateClock() {
+    const now = new Date();
+    document.getElementById("clock").innerHTML =
+        now.toLocaleString();
+}
+
+setInterval(updateClock,1000);
+updateClock();
+</script>
+
+<script>
+const mahasiswa = Number('{{ mahasiswa }}');
+const matakuliah = Number('{{ matakuliah }}');
+const nilai = Number('{{ nilai }}');
+
+const ctx = document.getElementById('myChart');
+
+new Chart(ctx, {
+    type: 'bar',
+    data: {
+        labels: [
+            'Mahasiswa',
+            'Mata Kuliah',
+            'Nilai'
+        ],
+        datasets: [{
+            label: 'Jumlah Data',
+            data: [
+                mahasiswa,
+                matakuliah,
+                nilai
+            ]
+        }]
+    },
+    options: {
+        responsive: true
+    }
+});
+</script>
+
+{% endblock %}

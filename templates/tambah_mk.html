@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Tambah Mata Kuliah
+{% endblock %}
+
+{% block content %}
+
+<h2>Tambah Mata Kuliah</h2>
+
+<form method="POST">
+
+    Kode Mata Kuliah <br>
+    <input type="text" name="kode_mk"><br><br>
+
+    Nama Mata Kuliah <br>
+    <input type="text" name="nama_mk"><br><br>
+
+    SKS <br>
+    <input type="text" name="sks"><br><br>
+
+    <button type="submit">
+        Simpan
+    </button>
+
+</form>
+
+<br>
+
+<a href="/matakuliah">
+    Kembali
+</a>
+
+{% endblock %}

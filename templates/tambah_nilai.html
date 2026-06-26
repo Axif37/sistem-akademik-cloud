@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Tambah Nilai
+{% endblock %}
+
+{% block content %}
+
+<h2>Tambah Nilai</h2>
+
+<form method="POST">
+
+    Mahasiswa <br>
+    <input type="text" name="mahasiswa_id"><br><br>
+
+    Mata Kuliah <br>
+    <input type="text" name="matakuliah_id"><br><br>
+
+    Nilai <br>
+    <input type="text" name="nilai"><br><br>
+
+    <button type="submit">
+        Simpan
+    </button>
+
+</form>
+
+<br>
+
+<a href="/nilai">
+    Kembali
+</a>
+
+
+{% endblock %}

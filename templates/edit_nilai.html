@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Edit Nilai
+{% endblock %}
+
+{% block content %}
+
+<h2>Edit Nilai</h2>
+
+<form method="POST">
+
+    Mahasiswa <br>
+    <input type="text"
+           name="mahasiswa_id"
+           value="{{ nilai.mahasiswa_id }}">
+    <br><br>
+
+    Mata Kuliah <br>
+    <input type="text"
+           name="matakuliah_id"
+           value="{{ nilai.matakuliah_id }}">
+    <br><br>
+
+    Nilai <br>
+    <input type="text"
+           name="nilai"
+           value="{{ nilai.nilai }}">
+    <br><br>
+
+    <button type="submit">
+        Update
+    </button>
+
+</form>
+
+<br>
+
+<a href="/nilai">
+    Kembali
+</a>
+
+{% endblock %}
